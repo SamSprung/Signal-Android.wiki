@@ -3,17 +3,18 @@
 
 git tag -d $(git tag -l)
 BRANCH=`git rev-parse --abbrev-ref HEAD`
-if [ "$BRANCH" != "patches" ]; then
+if [ "$BRANCH" != "*patches" ]; then
   printf "%s" "Continue? (Y/N): "
   read confirm && [[ $confirm == [yY] || $confirm == [yY][eE][sS] ]] || exit 1
-  git checkout main
 fi
 rm -fr ".git/rebase-apply"
 rm -fr ".git/rebase-merge"
 git clean -f -e '*.*' -e '!*.orig'
-git fetch upstream
+git remote update
 git tag -d $(git tag -l)
 git checkout patches
+printf "%s" "Reset? (Y/N): "
+read restore && [[ $restore == [nN] || $restore == [nN][oO] ]] || git reset --hard origin/patches
 git rebase upstream/main
 if [ $(git ls-files -u | wc -l) -gt 0 ] ; then
   exit
@@ -21,6 +22,7 @@ fi
 
 git checkout main
 git reset --hard upstream/main
+git submodule update --init --recursive
 git rebase patches
 if [ $(git ls-files -u | wc -l) -eq 0 ] ; then
   ./gradlew --write-verification-metadata sha256 clean --rerun-tasks

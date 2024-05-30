@@ -40,4 +40,4 @@ git checkout patches
 
 * The most significant contributor to the inefficiency of both the application and the team maintaining it appears to be an endless string of callbacks and nested packages with no clear purpose beyond minute classification of methods and self-imposed warnings that allude to future intentions without a clear roadmap for implementation.
 
-This fork is an attempt to offset appalling upstream mismanagement.
+This fork is an attempt to mitigate some of the frustration.
